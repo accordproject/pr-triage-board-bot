@@ -33,7 +33,11 @@ query ($cursor: String, $searchQuery: String!) {
         nodes {
             authorCanPushToRepository,
             isMinimized,
-            state
+            state,
+            author {
+              login,
+              __typename
+            }
         }
       }
       repository {

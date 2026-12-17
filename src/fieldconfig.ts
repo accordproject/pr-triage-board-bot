@@ -5,6 +5,7 @@ import { getMaintainerEngagement } from './fields/maintainerengagement.js';
 import { getCIStatus } from './fields/cistatus.js';
 import { getMergeConflicts } from './fields/mergeconflicts.js'
 import { getApprovalStatus } from './fields/approvalstatus.js';
+import { getReviewed } from './fields/reviewed.js';
 import { labelValue } from './fields/ailabels.js';
 import type { PaginatedOctokit } from './utils.js';
 
@@ -60,6 +61,13 @@ export const FIELD_CONFIGS = {
         options: [
             "Changes Requested",
             "Maintainer Approved"
+        ]
+    },
+    "Reviewed": {
+        dataType: "SINGLE_SELECT",
+        options: [
+            "Reviewed",
+            "Not Reviewed"
         ]
     },
     // The next three read the labels the Accord Project agent network sets on PRs:
@@ -130,6 +138,10 @@ export const REQUIRED_FIELDS: RequiredFieldsType = {
     "Approval Status": {
         ...FIELD_CONFIGS["Approval Status"],
         getValue: getApprovalStatus
+    },
+    "Reviewed": {
+        ...FIELD_CONFIGS["Reviewed"],
+        getValue: getReviewed
     },
     "AI Kind": {
         ...FIELD_CONFIGS["AI Kind"],
