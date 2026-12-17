@@ -186,7 +186,8 @@ export class Project {
         };
 
         if (fieldSpec.dataType === "SINGLE_SELECT" && fieldSpec.options) {
-            variables.singleSelectOptions = fieldSpec.options.map(opt => ({ name: opt }));
+            // GitHub requires a colour and a description for each option, not just a name.
+            variables.singleSelectOptions = fieldSpec.options.map(opt => ({ name: opt, color: "GRAY", description: "" }));
             mutation = `
                 mutation ($projectId: ID!, $name: String!, $dataType: ProjectV2CustomFieldType!, $singleSelectOptions: [ProjectV2SingleSelectFieldOptionInput!]!) {
                     createProjectV2Field(input: {
